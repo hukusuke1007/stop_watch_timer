@@ -1,3 +1,7 @@
+## 3.2.3
+Updated dev dependencies.
+Updated example code for Flutter 3.50.4 (Kotlin DSL, Swift Package Manager, UIScene lifecycle, material_ui).
+
 # 3.2.2
 Bug fix [#53](https://github.com/hukusuke1007/stop_watch_timer/pull/53).
 
