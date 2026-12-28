@@ -91,9 +91,9 @@ class _MyAppState extends State<MyApp> {
   }
 
   @override
-  void dispose() async {
+  void dispose() {
+    _stopWatchTimer.dispose();  // Need to call dispose function.
     super.dispose();
-    await _stopWatchTimer.dispose();  // Need to call dispose function.
   }
 
   @override
@@ -357,6 +357,21 @@ StreamBuilder<List<StopWatchRecord>>(
 
 ```
 
+### Using the Callback to know when the timer finished
+
+`onEnded` is called when the count down reaches 0. `onStopped` is called when the timer is stopped by `onStopTimer()` or when the count down reaches 0. Neither is called by `onResetTimer()`.
+
+```dart
+final _stopWatchTimer = StopWatchTimer(
+  mode: StopWatchMode.countDown,
+  presetMillisecond: StopWatchTimer.getMilliSecFromSecond(10),
+  onStopped: () => print('stopped'),
+  onEnded: () => print('finished'),
+);
+```
+
+`fetchStopped` and `fetchEnded` are the streams that notify at the same time.
+
 ### Using the Callback to get the time
 
 ```dart
@@ -370,9 +385,25 @@ final _stopWatchTimer = StopWatchTimer(
 );
 ```
 
+### Update interval
+
+The time is updated every 10 milliseconds by default. Set `refreshTime` to change it. A shorter interval uses more CPU, even if only `secondTime` or `minuteTime` is used. If you don't display the milliseconds, set a longer interval.
+
+```dart
+final _stopWatchTimer = StopWatchTimer(
+  refreshTime: 100, // millisecond
+);
+```
+
+### Sharing one timer between pages
+
+To keep the timer running after leaving the page, hold one instance outside the page.
+
+[example code](https://github.com/hukusuke1007/stop_watch_timer/tree/master/example/lib/singleton_timer_page.dart)
+
 ### Parsing Time
 
-Can be used [getDisplayTime](https://github.com/hukusuke1007/stop_watch_timer/blob/master/lib/stop_watch_timer.dart#L72) func. It display time like a real stopwatch timer.
+Can be used [getDisplayTime](https://pub.dev/documentation/stop_watch_timer/latest/stop_watch_timer/StopWatchTimer/getDisplayTime.html) func. It display time like a real stopwatch timer.
 
 - Hours
 - Minute
@@ -382,6 +413,21 @@ Can be used [getDisplayTime](https://github.com/hukusuke1007/stop_watch_timer/bl
 For example, 1 hours and 30 minute and 50 second and 20 millisecond => "01:30:50.20"
 
 And can be set enable/disable display time and change split character.
+
+Can be added a suffix to each unit and removed the leading zero.
+
+```dart
+StopWatchTimer.getDisplayTime(
+  5430000,
+  milliSecond: false,
+  hoursRightBreak: ' ',
+  minuteRightBreak: ' ',
+  hoursSuffix: 'h',
+  minuteSuffix: 'm',
+  secondSuffix: 's',
+  hoursPadding: false,
+); // 1h 30m 30s
+```
 
 [logo_black]: ./img/logo_blk.png
 [never_link_light]: https://neverjp.com

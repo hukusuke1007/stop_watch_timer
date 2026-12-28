@@ -1,3 +1,14 @@
+## 3.3.0
+- Changed the default `refreshTime` from 1 to 10 milliseconds to reduce CPU usage. Set `refreshTime: 1` to keep the previous interval.
+- Added suffix and padding parameters to `getDisplayTime` [#47](https://github.com/hukusuke1007/stop_watch_timer/issues/47).
+- `rawTime` and `onChange` no longer notify the same time repeatedly while running.
+- `rawTime` and laps now have the exact time when the timer is stopped or the lap is added, regardless of `refreshTime`.
+- `records` now emits a new list for each lap.
+- Fixed the time added after the count down ended being reduced by the delay of the timer.
+- Fixed `onChangeRawSecond` and `onChangeRawMinute` being called on start with the unchanged preset time in count up mode.
+- Fixed the internal timer running forever when `onStartTimer` is called after `dispose`.
+- Improved the documentation [#46](https://github.com/hukusuke1007/stop_watch_timer/issues/46), and added how to know when the timer finished [#57](https://github.com/hukusuke1007/stop_watch_timer/issues/57) and the example of a singleton [#35](https://github.com/hukusuke1007/stop_watch_timer/issues/35).
+
 ## 3.2.3
 Updated dev dependencies.
 Updated example code for Flutter 3.50.4 (Kotlin DSL, Swift Package Manager, UIScene lifecycle, material_ui).

@@ -46,7 +46,10 @@ class CountUpTimerPageState extends State<CountUpTimerPage> {
         .listen((value) => debugPrint('minuteTime $value'));
     _stopWatchTimer.secondTime
         .listen((value) => debugPrint('secondTime $value'));
-    _stopWatchTimer.records.listen((value) => debugPrint('records $value'));
+    _stopWatchTimer.records.listen((value) {
+      debugPrint('records $value');
+      _scrollToLatestRecord();
+    });
     _stopWatchTimer.fetchStopped
         .listen((value) => debugPrint('stopped from stream'));
     _stopWatchTimer.fetchEnded
@@ -56,10 +59,24 @@ class CountUpTimerPageState extends State<CountUpTimerPage> {
     // _stopWatchTimer.setPresetTime(mSec: 1234);
   }
 
+  void _scrollToLatestRecord() {
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!_scrollController.hasClients) {
+        return;
+      }
+      _scrollController.animateTo(
+        _scrollController.position.maxScrollExtent,
+        duration: const Duration(milliseconds: 200),
+        curve: Curves.easeOut,
+      );
+    });
+  }
+
   @override
-  Future<void> dispose() async {
+  void dispose() {
+    _stopWatchTimer.dispose();
+    _scrollController.dispose();
     super.dispose();
-    await _stopWatchTimer.dispose();
   }
 
   @override
@@ -216,13 +233,6 @@ class CountUpTimerPageState extends State<CountUpTimerPage> {
                         if (value.isEmpty) {
                           return const SizedBox.shrink();
                         }
-                        Future.delayed(const Duration(milliseconds: 100), () {
-                          _scrollController.animateTo(
-                            _scrollController.position.maxScrollExtent,
-                            duration: const Duration(milliseconds: 200),
-                            curve: Curves.easeOut,
-                          );
-                        });
                         debugPrint('Listen records. $value');
                         return ListView.builder(
                           controller: _scrollController,

@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:stop_watch_timer_example/count_down_timer_page.dart';
 import 'package:stop_watch_timer_example/count_up_timer_page.dart';
+import 'package:stop_watch_timer_example/singleton_timer_page.dart';
 
 void main() => runApp(
       const MyApp(),
@@ -51,6 +52,15 @@ class MainPage extends StatelessWidget {
                   CountDownTimerPage.navigatorPush(context);
                 },
                 child: const Text('Count Down Timer'),
+              ),
+            ),
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 4),
+              child: FilledButton(
+                onPressed: () {
+                  SingletonTimerPage.navigatorPush(context);
+                },
+                child: const Text('Singleton Timer'),
               ),
             ),
           ],
