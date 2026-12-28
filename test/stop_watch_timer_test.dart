@@ -21,7 +21,7 @@ void main() {
         final stopWatchTimerWithDefaults = StopWatchTimer();
         expect(stopWatchTimerWithDefaults.isLapHours, isTrue);
         expect(stopWatchTimerWithDefaults.mode, equals(StopWatchMode.countUp));
-        expect(stopWatchTimerWithDefaults.refreshTime, equals(1));
+        expect(stopWatchTimerWithDefaults.refreshTime, equals(10));
         expect(stopWatchTimerWithDefaults.onChange, isNull);
         expect(stopWatchTimerWithDefaults.onChangeRawSecond, isNull);
         expect(stopWatchTimerWithDefaults.onChangeRawMinute, isNull);
