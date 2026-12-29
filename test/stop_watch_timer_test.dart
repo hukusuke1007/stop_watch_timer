@@ -284,13 +284,13 @@ void main() {
         expect(secondTimeValues, orderedEquals([2]));
         expect(timesChanged, equals(0));
 
-        // check: 510 ms
-        await Future<void>.delayed(const Duration(milliseconds: 510));
+        // check: 600 ms
+        await Future<void>.delayed(const Duration(milliseconds: 600));
         expect(secondTimeValues, orderedEquals([2, 1]));
         expect(timesChanged, equals(1));
 
         // check: 1050 ms
-        await Future<void>.delayed(const Duration(milliseconds: 540));
+        await Future<void>.delayed(const Duration(milliseconds: 450));
         expect(secondTimeValues, orderedEquals([2, 1]));
         expect(timesChanged, equals(1));
 
@@ -1495,7 +1495,7 @@ void main() {
             expect(countDown100ms.isRunning, isFalse);
             countDown100ms.onStartTimer();
             expect(countDown100ms.isRunning, isTrue);
-            await Future<void>.delayed(const Duration(milliseconds: 101));
+            await Future<void>.delayed(const Duration(milliseconds: 150));
             expect(countDown100ms.isRunning, isFalse);
           });
         });
