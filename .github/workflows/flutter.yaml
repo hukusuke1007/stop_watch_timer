@@ -1,30 +1,43 @@
 name: flutter
 
+# Changes only to the documents don't run this workflow.
 on:
   push:
     branches:
       - master
+    paths-ignore: &docs
+      - "**.md"
+      - "**/LICENSE"
+      - ".github/FUNDING.yml"
+      - "img/**"
   pull_request:
     branches:
       - master
+    paths-ignore: *docs
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
-  lint:
-    name: flutter_analyze_and_test
-    runs-on: macos-latest
+  analyze_and_test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
       - name: set up repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
       - name: set up flutter
         uses: subosito/flutter-action@v2
         with:
-          channel: "stable"
+          channel: stable
           cache: true
-      - name: flutter doctor
-        run: flutter doctor -v
       - name: flutter pub get
         run: flutter pub get
       - name: flutter analyze
-        run: flutter analyze
+        run: flutter analyze --no-pub
       - name: flutter test
-        run: flutter test
+        run: flutter test --no-pub
