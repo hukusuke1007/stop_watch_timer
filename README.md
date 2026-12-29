@@ -1,5 +1,9 @@
 # stop_watch_timer
 
+[![pub package](https://img.shields.io/pub/v/stop_watch_timer.svg)](https://pub.dev/packages/stop_watch_timer)
+[![CI](https://github.com/hukusuke1007/stop_watch_timer/actions/workflows/flutter.yaml/badge.svg?branch=master)](https://github.com/hukusuke1007/stop_watch_timer/actions/workflows/flutter.yaml?query=branch%3Amaster)
+[![license: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](https://github.com/hukusuke1007/stop_watch_timer/blob/master/LICENSE)
+
 [![Never inc][logo_black]][never_link_light]
 
 Developed with 💙 by [Never inc](https://neverjp.com/).
